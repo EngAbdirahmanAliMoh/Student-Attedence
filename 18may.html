@@ -1,0 +1,656 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Somaliland Independence Day — May 18</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --green: #006400;
+      --white: #f5f5f0;
+      --red: #cc0000;
+      --gold: #d4a017;
+      --dark: #0d1a0f;
+      --cream: #fdf8ee;
+      --sand: #c9a96e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Lora', serif;
+      overflow-x: hidden;
+    }
+
+    /* ───────────────── STARFIELD ───────────────── */
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ───────────────── HERO ───────────────── */
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4rem 2rem;
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(0,100,0,0.45) 0%, transparent 55%),
+        linear-gradient(340deg, rgba(204,0,0,0.35) 0%, transparent 55%);
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,160,23,0.18) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 4s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0%,100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5rem;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .hero-right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 320px;
+    }
+
+    /* ───────────────── IMAGE ───────────────── */
+
+    .hero-poster {
+      width: min(450px, 90vw);
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 25px 80px rgba(0,0,0,0.7),
+        0 0 50px rgba(212,160,23,0.35);
+      animation: floatPoster 5s ease-in-out infinite;
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-poster::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      background: linear-gradient(
+        135deg,
+        rgba(0,100,0,0.4),
+        rgba(212,160,23,0.3),
+        rgba(204,0,0,0.35)
+      );
+      z-index: -1;
+      filter: blur(30px);
+    }
+
+    .hero-poster img {
+      width: 100%;
+      display: block;
+    }
+
+    @keyframes floatPoster {
+      0%,100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* ───────────────── TEXT ───────────────── */
+
+    .flag-strip {
+      display: flex;
+      width: min(520px, 90vw);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 30px rgba(212,160,23,0.4);
+    }
+
+    .flag-strip span {
+      flex: 1;
+    }
+
+    .flag-strip .g { background: var(--green); }
+    .flag-strip .w { background: var(--white); }
+    .flag-strip .r { background: var(--red); }
+
+    .date-badge {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1.05;
+      color: var(--cream);
+      text-shadow:
+        0 0 60px rgba(212,160,23,0.5),
+        0 4px 20px rgba(0,0,0,0.7);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title .accent {
+      display: block;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      max-width: 650px;
+      margin-bottom: 3rem;
+    }
+
+    /* ───────────────── COUNTDOWN ───────────────── */
+
+    .countdown-wrap {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .countdown-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,160,23,0.25);
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      min-width: 100px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .countdown-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .countdown-lbl {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .celebrate-msg {
+      display: none;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    /* ───────────────── BUTTON ───────────────── */
+
+    .burst-btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--green), var(--gold));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 30px rgba(212,160,23,0.35);
+    }
+
+    .burst-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(212,160,23,0.45);
+    }
+
+    /* ───────────────── SCROLL ───────────────── */
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.5;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-cue span {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue svg {
+      width: 22px;
+    }
+
+    @keyframes bounce {
+      0%,100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(8px);
+      }
+    }
+
+    /* ───────────────── FOOTER ───────────────── */
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: rgba(0,0,0,0.45);
+    }
+
+    footer p {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    /* ───────────────── MOBILE ───────────────── */
+
+    @media (max-width: 900px) {
+
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-sub {
+        text-align: center;
+      }
+
+      .countdown-wrap {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- STARFIELD -->
+  <canvas id="starfield"></canvas>
+
+  <!-- FIREWORKS -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <!-- LEFT -->
+      <div class="hero-left">
+
+        <div class="flag-strip">
+          <span class="g"></span>
+          <span class="w"></span>
+          <span class="r"></span>
+        </div>
+
+        <p class="date-badge">
+          18 May 1991 · Independence Day
+        </p>
+
+        <h1 class="hero-title">
+          Somaliland
+          <span class="accent">35 Years Free</span>
+        </h1>
+
+        <p class="hero-sub">
+          Celebrating peace, unity, resilience, and the spirit of a nation that rebuilt itself through courage and determination.
+        </p>
+
+        <!-- COUNTDOWN -->
+        <div class="countdown-wrap" id="countdown">
+
+          <div class="countdown-box">
+            <div class="countdown-num" id="cd-days">--</div>
+            <div class="countdown-lbl">Days</div>
+          </div>
+
+          <div class="countdown-box">
+            <div class="countdown-num" id="cd-hours">--</div>
+            <div class="countdown-lbl">Hours</div>
+          </div>
+
+          <div class="countdown-box">
+            <div class="countdown-num" id="cd-mins">--</div>
+            <div class="countdown-lbl">Minutes</div>
+          </div>
+
+          <div class="countdown-box">
+            <div class="countdown-num" id="cd-secs">--</div>
+            <div class="countdown-lbl">Seconds</div>
+          </div>
+
+        </div>
+
+        <p class="celebrate-msg" id="celebrate-msg">
+          🎉 Happy Independence Day! 🎉
+        </p>
+
+        <button class="burst-btn" onclick="launchFireworks()">
+          Celebrate 🎆
+        </button>
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="hero-right">
+
+        <div class="hero-poster">
+          <img src="18may(1).jpeg" alt="Somaliland Independence Poster">
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SCROLL -->
+    <div class="scroll-cue">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+
+      <span>Scroll</span>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      Happy <span class="gold">35th Independence Day</span>
+      · Somaliland · 18 May
+    </p>
+
+    <p style="margin-top:0.7rem;">
+      ✦ Nabad · Midnimo · Horumar ✦
+    </p>
+
+  </footer>
+
+  <script>
+
+    // ───────────────── STARFIELD ─────────────────
+
+    const sc = document.getElementById('starfield');
+    const sx = sc.getContext('2d');
+
+    let stars = [];
+
+    function initStars() {
+
+      sc.width = window.innerWidth;
+      sc.height = window.innerHeight;
+
+      stars = Array.from({ length: 200 }, () => ({
+        x: Math.random() * sc.width,
+        y: Math.random() * sc.height,
+        r: Math.random() * 1.5 + 0.2,
+        a: Math.random(),
+        da: (Math.random() - 0.5) * 0.01,
+        speed: Math.random() * 0.15 + 0.05
+      }));
+    }
+
+    function drawStars() {
+
+      sx.clearRect(0,0,sc.width,sc.height);
+
+      stars.forEach(s => {
+
+        s.a += s.da;
+
+        if (s.a <= 0 || s.a >= 1)
+          s.da *= -1;
+
+        s.y += s.speed;
+
+        if (s.y > sc.height)
+          s.y = 0;
+
+        sx.beginPath();
+        sx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+
+        sx.fillStyle = `rgba(255,215,120,${s.a})`;
+        sx.fill();
+      });
+
+      requestAnimationFrame(drawStars);
+    }
+
+    initStars();
+    drawStars();
+
+    window.addEventListener('resize', initStars);
+
+    // ───────────────── COUNTDOWN ─────────────────
+
+    function updateCountdown() {
+
+      const now = new Date();
+
+      const year =
+        now.getMonth() > 4 ||
+        (now.getMonth() === 4 && now.getDate() >= 18)
+        ? now.getFullYear() + 1
+        : now.getFullYear();
+
+      const target = new Date(year, 4, 18);
+
+      const diff = target - now;
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('cd-days').textContent = d;
+      document.getElementById('cd-hours').textContent = h;
+      document.getElementById('cd-mins').textContent = m;
+      document.getElementById('cd-secs').textContent = s;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ───────────────── FIREWORKS ─────────────────
+
+    const fw = document.getElementById('fireworks');
+    const fc = fw.getContext('2d');
+
+    fw.width = window.innerWidth;
+    fw.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      fw.width = window.innerWidth;
+      fw.height = window.innerHeight;
+    });
+
+    let particles = [];
+
+    function spawnBurst(x, y) {
+
+      const colors = [
+        '#d4a017',
+        '#006400',
+        '#cc0000',
+        '#ffffff'
+      ];
+
+      for(let i = 0; i < 80; i++) {
+
+        const angle = (Math.PI * 2 / 80) * i;
+        const speed = 3 + Math.random() * 5;
+
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateFireworks() {
+
+      fc.clearRect(0,0,fw.width,fw.height);
+
+      particles.forEach((p,i) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += 0.05;
+
+        p.life -= 0.015;
+
+        fc.beginPath();
+        fc.arc(p.x, p.y, 2, 0, Math.PI * 2);
+
+        fc.fillStyle = p.color;
+        fc.globalAlpha = p.life;
+        fc.fill();
+
+        fc.globalAlpha = 1;
+
+        if(p.life <= 0)
+          particles.splice(i,1);
+      });
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    animateFireworks();
+
+    function launchFireworks() {
+
+      for(let i = 0; i < 10; i++) {
+
+        setTimeout(() => {
+
+          spawnBurst(
+            Math.random() * fw.width,
+            Math.random() * fw.height * 0.5
+          );
+
+        }, i * 300);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
+```

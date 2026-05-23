@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Somaliland Independence Day — May 18</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #006400;
+      --white: #f5f5f0;
+      --red: #cc0000;
+      --gold: #d4a017;
+      --dark: #0d1a0f;
+      --cream: #fdf8ee;
+      --sand: #c9a96e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Lora', serif;
+      overflow-x: hidden;
+    }
+
+    /* ── CANVAS STARS ── */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      z-index: 1;
+      padding: 2rem;
+    }
+
+    /* Diagonal green/red stripe backdrop */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(0,100,0,0.45) 0%, transparent 55%),
+        linear-gradient(340deg, rgba(204,0,0,0.35) 0%, transparent 55%);
+      z-index: -1;
+    }
+
+    /* Glowing orb */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,160,23,0.15) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 4s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.7; }
+      50%       { transform: translate(-50%,-50%) scale(1.2); opacity: 1; }
+    }
+
+    /* ── FLAG STRIP ── */
+    .flag-strip {
+      display: flex;
+      width: min(520px, 90vw);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 0 30px rgba(212,160,23,0.4);
+      animation: fadeSlide 1s ease both;
+    }
+    .flag-strip span { flex: 1; }
+    .flag-strip .g { background: var(--green); }
+    .flag-strip .w { background: var(--white); }
+    .flag-strip .r { background: var(--red); }
+
+    /* ── DATE BADGE ── */
+    .date-badge {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 300;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      animation: fadeSlide 1.1s ease both;
+    }
+
+    /* ── MAIN TITLE ── */
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.4rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--cream);
+      text-shadow:
+        0 0 60px rgba(212,160,23,0.6),
+        0 4px 20px rgba(0,0,0,0.8);
+      animation: fadeSlide 1.2s ease both;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title .accent {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(245,245,240,0.75);
+      margin-bottom: 3rem;
+      animation: fadeSlide 1.35s ease both;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-wrap {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeSlide 1.5s ease both;
+      margin-bottom: 3rem;
+    }
+
+    .countdown-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,160,23,0.25);
+      border-radius: 12px;
+      padding: 1.2rem 1.8rem;
+      min-width: 90px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .countdown-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .countdown-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .countdown-lbl {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(245,245,240,0.5);
+      margin-top: 0.3rem;
+    }
+
+    /* celebration active */
+    .celebrate-msg {
+      display: none;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(212,160,23,0.8);
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(212,160,23,0.5); }
+      to   { text-shadow: 0 0 60px rgba(212,160,23,1), 0 0 100px rgba(212,160,23,0.4); }
+    }
+
+    /* ── SCROLL CUE ── */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.5;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .scroll-cue span {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue svg { width: 20px; opacity: 0.7; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: rgba(245,245,240,0.75);
+      line-height: 1.9;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+      border-radius: 999px;
+      margin: 2rem 0;
+    }
+
+    /* ── HISTORY SECTION ── */
+    .history-section {
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,100,0,0.08) 100%);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      margin-top: 3rem;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--green), var(--gold), var(--red));
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .tl-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -2.15rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .tl-year {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .tl-text {
+      font-size: 1rem;
+      color: rgba(245,245,240,0.8);
+      line-height: 1.7;
+    }
+
+    /* ── FLAG SECTION ── */
+    .flag-section {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(204,0,0,0.06) 0%, rgba(0,0,0,0) 100%);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .big-flag {
+      display: flex;
+      flex-direction: column;
+      width: min(360px, 80vw);
+      margin: 3rem auto 2rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(212,160,23,0.15);
+      animation: flagWave 3s ease-in-out infinite;
+      transform-origin: left center;
+    }
+
+    @keyframes flagWave {
+      0%, 100% { transform: perspective(400px) rotateY(0deg); }
+      25%       { transform: perspective(400px) rotateY(2deg); }
+      75%       { transform: perspective(400px) rotateY(-1.5deg); }
+    }
+
+    .flag-band {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flag-band.green { background: var(--green); }
+    .flag-band.white { background: #f0f0f0; }
+    .flag-band.red   { background: var(--red); }
+
+    .flag-star {
+      font-size: 2.8rem;
+      color: #006400;
+      text-shadow: none;
+    }
+
+    .flag-caption {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(245,245,240,0.4);
+      margin-top: 1.5rem;
+    }
+
+    /* ── VOICES SECTION ── */
+    .voices-section {
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .quote-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 2rem 1.8rem;
+      position: relative;
+      transition: transform 0.3s, border-color 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s;
+    }
+
+    .quote-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .quote-card:hover {
+      border-color: rgba(212,160,23,0.4);
+    }
+
+    .quote-card::before {
+      content: '"';
+      position: absolute;
+      top: -0.5rem;
+      left: 1.2rem;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 4rem;
+      color: var(--gold);
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-style: italic;
+      color: rgba(245,245,240,0.8);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .quote-source {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── FIREWORKS CANVAS ── */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: rgba(0,0,0,0.4);
+    }
+
+    .footer-flag {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      width: 60px;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 auto 1.5rem;
+    }
+
+    .footer-flag span { flex: 1; }
+
+    footer p {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: rgba(245,245,240,0.3);
+      text-transform: uppercase;
+    }
+
+    footer .gold { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CONFETTI BURST BUTTON ── */
+    .burst-btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--green), var(--gold));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem 2.5rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(212,160,23,0.3);
+      animation: fadeSlide 1.6s ease both;
+    }
+
+    .burst-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 40px rgba(212,160,23,0.5);
+    }
+
+    .burst-btn:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+
+<!-- Stars background -->
+<canvas id="starfield"></canvas>
+
+<!-- Fireworks overlay -->
+<canvas id="fireworks"></canvas>
+
+<!-- ════════════════════════ HERO ════════════════════════ -->
+<section class="hero">
+  <div class="flag-strip">
+    <span class="g"></span>
+    <span class="w"></span>
+    <span class="r"></span>
+  </div>
+
+  <p class="date-badge">18 May 1991 · Independence Day</p>
+
+  <h1 class="hero-title">
+    Somaliland
+    <span class="accent">34 Years Free</span>
+  </h1>
+
+  <p class="hero-sub">Celebrating peace, resilience, and a nation that chose its own destiny.</p>
+
+  <!-- Countdown / celebration -->
+  <div class="countdown-wrap" id="countdown">
+    <div class="countdown-box">
+      <span class="countdown-num" id="cd-days">--</span>
+      <span class="countdown-lbl">Days</span>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-num" id="cd-hours">--</span>
+      <span class="countdown-lbl">Hours</span>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-num" id="cd-mins">--</span>
+      <span class="countdown-lbl">Minutes</span>
+    </div>
+    <div class="countdown-box">
+      <span class="countdown-num" id="cd-secs">--</span>
+      <span class="countdown-lbl">Seconds</span>
+    </div>
+  </div>
+
+  <p class="celebrate-msg" id="celebrate-msg">🎉 Happy Independence Day! 🎉</p>
+
+  <button class="burst-btn" onclick="launchFireworks()">Celebrate! 🎆</button>
+
+  <div class="scroll-cue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ════════════════════════ HISTORY ════════════════════════ -->
+<section class="history-section">
+  <div class="section-inner">
+    <p class="section-tag">Our Story</p>
+    <h2 class="section-title">A Journey to Freedom</h2>
+    <div class="divider"></div>
+    <p class="section-body">
+      Somaliland's path to self-determination is one of the most remarkable stories of African resilience.
+      After enduring immense suffering under a repressive regime, the people of the north rose up,
+      rebuilt their institutions from the ground up, and declared independence — crafting peace
+      where others saw only conflict.
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1960</div>
+        <div class="tl-text">British Somaliland gains independence on 26 June and voluntarily unites with Italian Somalia five days later to form the Somali Republic.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1981</div>
+        <div class="tl-text">The Somali National Movement (SNM) is founded in response to the brutal repression of the Siad Barre dictatorship against northern communities.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1988</div>
+        <div class="tl-text">Devastating military campaigns and the bombing of Hargeisa kill tens of thousands and displace over 400,000 people — a turning point that hardens the will for independence.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">18 May 1991</div>
+        <div class="tl-text">At the Burao Conference, SNM leaders and northern clan elders unanimously declare the Republic of Somaliland independent — reclaiming the borders of the former British Protectorate.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1993 – 2002</div>
+        <div class="tl-text">A series of national peace conferences resolve clan disputes. Somaliland holds its first multi-party elections and drafts a constitution approved by popular referendum.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2010 – Present</div>
+        <div class="tl-text">Multiple peaceful transfers of power through democratic elections cement Somaliland's reputation as a beacon of stability and governance in the Horn of Africa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ FLAG ════════════════════════ -->
+<section class="flag-section">
+  <div class="section-inner">
+    <p class="section-tag">National Symbol</p>
+    <h2 class="section-title">The Flag of Somaliland</h2>
+    <div class="divider" style="margin: 2rem auto;"></div>
+    <p class="section-body">
+      Three horizontal stripes of green, white, and red tell the nation's story.
+      The green bears the Shahada in Arabic, affirming faith. The white holds a black Star
+      of David-inspired star symbolising the people's unity. The red speaks of the blood
+      of those who gave their lives for freedom.
+    </p>
+
+    <div class="big-flag">
+      <div class="flag-band green">
+        <span style="color:#fff; font-family: 'Lora', serif; font-size:1.1rem; letter-spacing:0.05em;">بسم الله الرحمن الرحيم</span>
+      </div>
+      <div class="flag-band white">
+        <span class="flag-star">✦</span>
+      </div>
+      <div class="flag-band red"></div>
+    </div>
+
+    <p class="flag-caption">Republic of Somaliland · Est. 18 May 1991</p>
+  </div>
+</section>
+
+<!-- ════════════════════════ VOICES ════════════════════════ -->
+<section class="voices-section">
+  <div class="section-inner">
+    <p class="section-tag">Voices of the Nation</p>
+    <h2 class="section-title">Words That Carry Us Forward</h2>
+    <div class="divider"></div>
+
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <p class="quote-text">We did not fight for power. We fought so that our children could grow up in dignity, in a land that calls them by name.</p>
+        <p class="quote-source">Elder of the Burao Conference, 1991</p>
+      </div>
+      <div class="quote-card">
+        <p class="quote-text">Hargeisa rose from ashes to become a city of possibility — proof that a people with will can rebuild anything.</p>
+        <p class="quote-source">Somaliland Proverb</p>
+      </div>
+      <div class="quote-card">
+        <p class="quote-text">Our democracy was not given to us. We built it argument by argument, vote by vote, peace conference by peace conference.</p>
+        <p class="quote-source">Somali National Movement Veteran</p>
+      </div>
+      <div class="quote-card">
+        <p class="quote-text">Every May 18 the sun rises a little brighter over Hargeisa. That is not poetry — that is memory.</p>
+        <p class="quote-source">Citizen of Hargeisa</p>
+      </div>
+      <div class="quote-card">
+        <p class="quote-text">Thirty-four years of self-reliance is not stubbornness. It is sovereignty. It is the right we earned.</p>
+        <p class="quote-source">Somaliland Youth Leader</p>
+      </div>
+      <div class="quote-card">
+        <p class="quote-text">The Horn of Africa watches Somaliland and learns: that peace is not the absence of conflict — it is the choice made after conflict.</p>
+        <p class="quote-source">Regional Observer, Djibouti Forum 2018</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════ FOOTER ════════════════════════ -->
+<footer>
+  <div class="footer-flag">
+    <span style="background:var(--green)"></span>
+    <span style="background:#f0f0f0"></span>
+    <span style="background:var(--red)"></span>
+  </div>
+  <p>Happy <span class="gold">34th Independence Day</span> · Somaliland · 18 May 2025</p>
+  <p style="margin-top:0.5rem;">✦ &nbsp; Nabad iyo Nolol &nbsp; ✦ &nbsp; Peace and Life</p>
+</footer>
+
+<script>
+// ── STARFIELD ──────────────────────────────────────────────────
+const sc = document.getElementById('starfield');
+const sx = sc.getContext('2d');
+let stars = [];
+
+function initStars() {
+  sc.width = window.innerWidth;
+  sc.height = window.innerHeight;
+  const starColors = ['rgba(212,160,23,A)','rgba(255,255,240,A)','rgba(200,220,255,A)','rgba(255,200,100,A)'];
+  stars = Array.from({ length: 200 }, () => ({
+    x: Math.random() * sc.width,
+    y: Math.random() * sc.height,
+    r: Math.random() * 1.6 + 0.3,
+    a: Math.random() * 0.7 + 0.3,
+    da: (Math.random() - 0.5) * 0.006,
+    speed: Math.random() * 0.12 + 0.04,
+    color: starColors[Math.floor(Math.random() * starColors.length)],
+  }));
+}
+
+function drawStars() {
+  sx.clearRect(0, 0, sc.width, sc.height);
+  stars.forEach(s => {
+    s.a = Math.max(0.05, Math.min(1, s.a + s.da));
+    if (s.a <= 0.05 || s.a >= 1) s.da *= -1;
+    s.y += s.speed;
+    if (s.y > sc.height) { s.y = 0; s.x = Math.random() * sc.width; }
+    sx.beginPath();
+    sx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    sx.fillStyle = s.color.replace('A)', `${s.a})`);
+    sx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener('resize', initStars);
+initStars();
+drawStars();
+
+// ── COUNTDOWN ─────────────────────────────────────────────────
+function updateCountdown() {
+  const now  = new Date();
+  const year = now.getMonth() >= 4 && (now.getMonth() > 4 || now.getDate() >= 18)
+               ? now.getFullYear() + 1 : now.getFullYear();
+  const target = new Date(year, 4, 18, 0, 0, 0); // May = 4
+  const diff   = target - now;
+
+  if (diff <= 0 && diff > -86400000) {
+    // It IS May 18 right now!
+    document.getElementById('countdown').style.display = 'none';
+    document.getElementById('celebrate-msg').style.display = 'block';
+    launchFireworks();
+    return;
+  }
+
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ── FIREWORKS ─────────────────────────────────────────────────
+const fw = document.getElementById('fireworks');
+const fc = fw.getContext('2d');
+fw.width  = window.innerWidth;
+fw.height = window.innerHeight;
+window.addEventListener('resize', () => { fw.width = window.innerWidth; fw.height = window.innerHeight; });
+
+let particles = [];
+let fwTimer = null;
+
+function spawnBurst(x, y) {
+  const colors = ['#d4a017','#006400','#cc0000','#f5f5f0','#f0a500','#4caf50'];
+  for (let i = 0; i < 80; i++) {
+    const angle = (Math.PI * 2 / 80) * i + (Math.random() - 0.5) * 0.3;
+    const speed = 3 + Math.random() * 6;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.015,
+      r: 2 + Math.random() * 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      trail: [],
+    });
+  }
+}
+
+function animateFireworks() {
+  fc.clearRect(0, 0, fw.width, fw.height);
+
+  particles.forEach((p, i) => {
+    p.trail.push({ x: p.x, y: p.y });
+    if (p.trail.length > 5) p.trail.shift();
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.12; // gravity
+    p.vx *= 0.98;
+    p.life -= p.decay;
+
+    // trail
+    p.trail.forEach((pt, ti) => {
+      fc.beginPath();
+      fc.arc(pt.x, pt.y, p.r * (ti / p.trail.length) * p.life, 0, Math.PI * 2);
+      fc.fillStyle = p.color;
+      fc.globalAlpha = (ti / p.trail.length) * p.life * 0.4;
+      fc.fill();
+      fc.globalAlpha = 1;
+    });
+
+    fc.beginPath();
+    fc.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+    fc.fillStyle = p.color;
+    fc.globalAlpha = p.life;
+    fc.fill();
+    fc.globalAlpha = 1;
+  });
+
+  particles = particles.filter(p => p.life > 0);
+  requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+
+function launchFireworks() {
+  let count = 0;
+  const max = 12;
+  function burst() {
+    if (count >= max) {
+      fc.clearRect(0, 0, fw.width, fw.height);
+      particles = [];
+      return;
+    }
+    spawnBurst(
+      fw.width  * (0.2 + Math.random() * 0.6),
+      fw.height * (0.1 + Math.random() * 0.5)
+    );
+    count++;
+    setTimeout(burst, 300 + Math.random() * 400);
+  }
+  burst();
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.tl-item, .quote-card').forEach(el => observer.observe(el));
+
+// Stagger timeline items
+document.querySelectorAll('.tl-item').forEach((el, i) => {
+  el.style.transitionDelay = `${i * 0.12}s`;
+});
+
+document.querySelectorAll('.quote-card').forEach((el, i) => {
+  el.style.transitionDelay = `${i * 0.1}s`;
+});
+</script>
+</body>
+</html>

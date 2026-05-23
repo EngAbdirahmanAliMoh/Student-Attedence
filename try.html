@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LensPro Studio | Book Photographers & Videographers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111827, #2563eb);
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #dbeafe;
+    }
+
+    .hero {
+      min-height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1400&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 40px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 40px;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-card h3 {
+      margin: 15px 0;
+      color: #2563eb;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .price-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .price-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 45px;
+      color: #2563eb;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .price-card ul li {
+      margin: 10px 0;
+    }
+
+    .application-container {
+      background: white;
+      max-width: 800px;
+      margin: auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+    }
+
+    .payment-box {
+      background: #eff6ff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .total {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media(max-width:768px) {
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .application-container {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">LensPro Studio</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#apply">Apply</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Hire Professional Photographers & Videographers</h1>
+      <p>Book premium photography and videography services online with secure payments and fast approval.</p>
+      <a href="#apply" class="btn">Apply Now</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Professional media production for every occasion</p>
+    </div>
+
+    <div class="services">
+      <div class="service-card">
+        <h3>Wedding Photography</h3>
+        <p>Capture unforgettable moments with creative and cinematic wedding photography.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Event Videography</h3>
+        <p>Professional event videos with HD quality and cinematic storytelling.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Commercial Shoots</h3>
+        <p>High-quality branding, business promotion, and product photography.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Drone Coverage</h3>
+        <p>Beautiful aerial shots for events, travel, and business marketing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="section-title">
+      <h2>Pricing Plans</h2>
+      <p>Choose your perfect package</p>
+    </div>
+
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Basic</h3>
+        <div class="price">$100</div>
+        <ul>
+          <li>2 Hours Coverage</li>
+          <li>20 Edited Photos</li>
+          <li>Online Delivery</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <h3>Professional</h3>
+        <div class="price">$250</div>
+        <ul>
+          <li>5 Hours Coverage</li>
+          <li>50 Edited Photos</li>
+          <li>HD Video Included</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <h3>Premium</h3>
+        <div class="price">$500</div>
+        <ul>
+          <li>Full Day Coverage</li>
+          <li>Unlimited Photos</li>
+          <li>Cinematic Video</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="section-title">
+      <h2>Apply & Pay Online</h2>
+      <p>Book your photographer or videographer today</p>
+    </div>
+
+    <div class="application-container">
+      <form id="bookingForm">
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" required>
+        </div>
+
+        <div class="form-group">
+          <label>Select Service</label>
+          <select id="service" required>
+            <option value="">Choose Service</option>
+            <option value="100">Basic Photography - $100</option>
+            <option value="250">Professional Package - $250</option>
+            <option value="500">Premium Package - $500</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Event Details</label>
+          <textarea rows="5" placeholder="Tell us about your event..."></textarea>
+        </div>
+
+        <div class="payment-box">
+          <p>Total Payment:</p>
+          <div class="total" id="totalPrice">$0</div>
+        </div>
+
+        <button type="submit" class="btn">Submit & Pay</button>
+
+        <div class="success-message" id="successMessage">
+          Booking submitted successfully! Payment received.
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h3>LensPro Studio</h3>
+    <p>Email: info@lensprostudio.com | Phone: +252 63 0000000</p>
+    <p>© 2026 LensPro Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const serviceSelect = document.getElementById('service');
+    const totalPrice = document.getElementById('totalPrice');
+    const bookingForm = document.getElementById('bookingForm');
+    const successMessage = document.getElementById('successMessage');
+
+    serviceSelect.addEventListener('change', () => {
+      const amount = serviceSelect.value;
+      totalPrice.innerText = amount ? `$${amount}` : '$0';
+    });
+
+    bookingForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const service = serviceSelect.value;
+
+      if (!name || !email || !phone || !service) {
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      successMessage.style.display = 'block';
+
+      bookingForm.reset();
+      totalPrice.innerText = '$0';
+
+      setTimeout(() => {
+        successMessage.style.display = 'none';
+      }, 5000);
+    });
+  </script>
+
+</body>
+</html>

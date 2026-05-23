@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrameLab — Hire Top Visual Creatives</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111008;
+    --ink2: #3a3830;
+    --ink3: #7a7870;
+    --sand: #f5f2ea;
+    --sand2: #ede9de;
+    --sand3: #e2ddd0;
+    --gold: #c8a96e;
+    --gold2: #a8854a;
+    --white: #fdfcf9;
+    --radius: 4px;
+    --radius-lg: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--sand3);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink2); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold2); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    border: none; padding: 10px 24px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold2); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    background: var(--ink);
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 80px 64px 80px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 72px); font-weight: 300; line-height: 1.08;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 15px; font-weight: 300; color: #b0ad9f; line-height: 1.8;
+    max-width: 420px; margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--ink);
+    border: none; padding: 14px 32px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25); padding: 14px 32px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    margin-top: 64px; display: flex; gap: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; color: var(--white); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: #7a7870; margin-top: 4px; letter-spacing: 0.05em; }
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #1a1812 0%, #2a2620 50%, #1a1812 100%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    height: 100%; gap: 3px;
+  }
+  .hero-cell {
+    background: var(--sand3); overflow: hidden; position: relative;
+  }
+  .hero-cell::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(17,16,8,0.3);
+  }
+  .cell-label {
+    position: absolute; bottom: 16px; left: 16px; z-index: 2;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    background: rgba(17,16,8,0.5); padding: 4px 10px; border-radius: 2px;
+  }
+  .hero-cell svg { width: 100%; height: 100%; display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section { padding: 96px 80px; }
+  .section-alt { background: var(--sand); }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold2); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.15;
+    color: var(--ink); max-width: 640px;
+  }
+  .section-title em { font-style: italic; }
+  .section-sub {
+    font-size: 15px; color: var(--ink3); line-height: 1.8; max-width: 520px; margin-top: 16px;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; margin-top: 64px; background: var(--sand3); }
+  .how-step {
+    background: var(--sand); padding: 40px 32px;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300; color: var(--sand3); line-height: 1;
+    position: absolute; top: 24px; right: 24px;
+  }
+  .step-icon {
+    width: 44px; height: 44px; background: var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .step-icon svg { width: 20px; height: 20px; stroke: var(--ink); fill: none; stroke-width: 1.8; }
+  .step-title { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 10px; }
+  .step-desc { font-size: 14px; color: var(--ink3); line-height: 1.7; }
+
+  /* ── TALENTS GRID ── */
+  .talents-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px; flex-wrap: wrap; gap: 24px;
+  }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    background: none; border: 1px solid var(--sand3);
+    padding: 8px 18px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink2);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink); border-color: var(--ink); color: var(--white);
+  }
+  .talent-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .talent-card {
+    background: var(--white); border: 1px solid var(--sand3);
+    border-radius: var(--radius-lg); overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .talent-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(17,16,8,0.1); }
+  .talent-img {
+    height: 220px; background: var(--sand2); position: relative; overflow: hidden;
+  }
+  .talent-img svg { width: 100%; height: 100%; }
+  .talent-badge {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--white); padding: 4px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 500; color: var(--ink2); letter-spacing: 0.04em;
+  }
+  .talent-badge.verified { background: var(--gold); color: var(--ink); }
+  .talent-body { padding: 20px 24px; }
+  .talent-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .talent-name { font-size: 16px; font-weight: 500; color: var(--ink); }
+  .talent-rate {
+    font-size: 15px; font-weight: 500; color: var(--gold2);
+    white-space: nowrap;
+  }
+  .talent-type { font-size: 12px; color: var(--ink3); margin-bottom: 12px; }
+  .talent-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 3px 10px; border-radius: 100px;
+    background: var(--sand); color: var(--ink2); border: 1px solid var(--sand3);
+  }
+  .talent-footer {
+    border-top: 1px solid var(--sand3); padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .talent-rating { font-size: 13px; color: var(--ink2); display: flex; align-items: center; gap: 4px; }
+  .stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+  .btn-book {
+    background: var(--ink); color: var(--white); border: none;
+    padding: 8px 18px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-book:hover { background: var(--gold2); }
+
+  /* ── PRICING SECTION ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; }
+  .pricing-card {
+    background: var(--white); border: 1px solid var(--sand3); border-radius: var(--radius-lg);
+    padding: 40px 32px; position: relative;
+  }
+  .pricing-card.featured {
+    background: var(--ink); border-color: var(--ink);
+  }
+  .pricing-card.featured * { color: var(--white) !important; }
+  .pricing-card.featured .price-currency,
+  .pricing-card.featured .price-num { color: var(--gold) !important; }
+  .pricing-card.featured .feat-item { border-color: rgba(255,255,255,0.1) !important; }
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 500;
+    padding: 4px 16px; border-radius: 100px; letter-spacing: 0.06em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .plan-name { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 16px; }
+  .price-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
+  .price-currency { font-size: 20px; font-weight: 300; color: var(--ink2); margin-top: 6px; }
+  .price-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; line-height: 1; color: var(--ink);
+  }
+  .price-period { font-size: 13px; color: var(--ink3); align-self: flex-end; padding-bottom: 8px; }
+  .plan-desc { font-size: 13px; color: var(--ink3); margin-bottom: 32px; line-height: 1.6; }
+  .feat-list { list-style: none; margin-bottom: 36px; }
+  .feat-item {
+    padding: 10px 0; border-bottom: 1px solid var(--sand3);
+    font-size: 14px; color: var(--ink2); display: flex; gap: 10px; align-items: center;
+  }
+  .feat-item::before { content: '✓'; color: var(--gold); font-weight: 500; }
+  .plan-btn {
+    width: 100%; padding: 14px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+  }
+  .plan-btn-dark { background: var(--ink); color: var(--white); border: none; }
+  .plan-btn-dark:hover { background: var(--gold2); }
+  .plan-btn-gold { background: var(--gold); color: var(--ink); border: none; }
+  .plan-btn-gold:hover { background: var(--gold2); color: var(--white); }
+  .plan-btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--sand3); }
+  .plan-btn-outline:hover { border-color: var(--ink); }
+
+  /* ── APPLICATION FORM ── */
+  .apply-section {
+    background: var(--ink); padding: 96px 80px;
+  }
+  .apply-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 96px; align-items: start; }
+  .apply-left .section-title { color: var(--white); }
+  .apply-left .section-sub { color: #9a9890; }
+  .apply-benefits { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .benefit-item { display: flex; gap: 16px; align-items: flex-start; }
+  .benefit-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid rgba(200,169,110,0.3); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .benefit-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+  .benefit-title { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+  .benefit-desc { font-size: 13px; color: #6a6860; line-height: 1.6; }
+
+  /* FORM */
+  .form-card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 48px 40px;
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 6px;
+  }
+  .form-sub { font-size: 14px; color: var(--ink3); margin-bottom: 32px; }
+  .form-progress {
+    display: flex; gap: 4px; margin-bottom: 36px;
+  }
+  .progress-seg {
+    flex: 1; height: 3px; border-radius: 2px; background: var(--sand3);
+    transition: background 0.3s;
+  }
+  .progress-seg.done { background: var(--gold); }
+  .form-step { display: none; }
+  .form-step.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .step-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold2); margin-bottom: 20px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 500; color: var(--ink2); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 11px 14px;
+    background: var(--sand); border: 1px solid var(--sand3); border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .checkbox-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border: 1px solid var(--sand3); border-radius: var(--radius);
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .checkbox-item:hover { border-color: var(--gold); }
+  .checkbox-item input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold2); cursor: pointer; }
+  .checkbox-item label { font-size: 13px; color: var(--ink2); cursor: pointer; }
+  .plan-select-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 4px; }
+  .plan-option {
+    border: 1px solid var(--sand3); border-radius: var(--radius);
+    padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.15s;
+  }
+  .plan-option:hover { border-color: var(--gold); }
+  .plan-option.selected { border-color: var(--gold); background: #faeeda; }
+  .plan-option .plan-opt-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .plan-option .plan-opt-price { font-size: 12px; color: var(--gold2); }
+  .form-actions { display: flex; gap: 12px; margin-top: 24px; }
+  .btn-prev {
+    background: none; border: 1px solid var(--sand3); padding: 13px 24px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--ink2); cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .btn-prev:hover { border-color: var(--ink); color: var(--ink); }
+  .btn-next {
+    flex: 1; background: var(--ink); color: var(--white); border: none;
+    padding: 14px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-next:hover { background: var(--gold2); }
+  .success-state {
+    text-align: center; padding: 32px 0;
+    display: none;
+  }
+  .success-icon {
+    width: 64px; height: 64px; background: #eaf3de; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .success-icon svg { width: 28px; height: 28px; stroke: #3b6d11; fill: none; stroke-width: 2; }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 8px;
+  }
+  .success-sub { font-size: 14px; color: var(--ink3); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; }
+  .testimonial-card {
+    background: var(--white); border: 1px solid var(--sand3); border-radius: var(--radius-lg); padding: 32px;
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; line-height: 1; color: var(--gold); margin-bottom: 8px;
+  }
+  .quote-text { font-size: 14px; color: var(--ink2); line-height: 1.8; margin-bottom: 24px; }
+  .quote-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--sand2); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; color: var(--ink2); flex-shrink: 0;
+  }
+  .author-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .author-role { font-size: 12px; color: var(--ink3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: #6a6860; padding: 64px 80px 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 14px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-desc { font-size: 13px; line-height: 1.8; max-width: 260px; }
+  .footer-col h4 { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col a { font-size: 13px; color: #6a6860; text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 12px; }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { font-size: 12px; color: #6a6860; text-decoration: none; }
+  .footer-legal a:hover { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 64px 24px; }
+    .section { padding: 64px 24px; }
+    .apply-section { padding: 64px 24px; }
+    footer { padding: 48px 24px 32px; }
+    .how-grid, .talent-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .apply-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Frame<span>Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#talents">Browse talent</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#apply">Apply</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollToApply()">Join as creative</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">The premium creative talent platform</p>
+    <h1 class="hero-title">
+      Hire world-class<br><em>photographers</em><br>& videographers
+    </h1>
+    <p class="hero-sub">Connect with verified visual creatives who deliver stunning work — with transparent pricing and zero guesswork.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToApply()">Apply as creative</button>
+      <button class="btn-outline" onclick="document.getElementById('talents').scrollIntoView({behavior:'smooth'})">Browse talent</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label">Verified creatives</div>
+      </div>
+      <div>
+        <div class="stat-num">$4.2M</div>
+        <div class="stat-label">Paid to talent</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid">
+      <div class="hero-cell">
+        <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="250" fill="#2a2420"/>
+          <ellipse cx="150" cy="100" rx="70" ry="80" fill="#3d3530" opacity="0.8"/>
+          <circle cx="150" cy="80" r="30" fill="#5a4a40" opacity="0.7"/>
+          <rect x="80" y="160" width="140" height="60" rx="4" fill="#3d3530" opacity="0.6"/>
+          <circle cx="240" cy="40" r="20" fill="#c8a96e" opacity="0.15"/>
+          <line x1="0" y1="200" x2="300" y2="200" stroke="#c8a96e" stroke-width="0.5" opacity="0.3"/>
+        </svg>
+        <span class="cell-label">Portraiture</span>
+      </div>
+      <div class="hero-cell">
+        <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="250" fill="#1e2428"/>
+          <rect x="0" y="140" width="300" height="110" fill="#151a1c"/>
+          <rect x="20" y="60" width="260" height="100" rx="2" fill="#2a3035" opacity="0.8"/>
+          <circle cx="150" cy="108" r="12" fill="none" stroke="#c8a96e" stroke-width="2" opacity="0.7"/>
+          <circle cx="150" cy="108" r="6" fill="#c8a96e" opacity="0.4"/>
+          <rect x="60" y="180" width="80" height="50" rx="2" fill="#2a3035" opacity="0.5"/>
+          <rect x="160" y="170" width="120" height="70" rx="2" fill="#2a3035" opacity="0.4"/>
+        </svg>
+        <span class="cell-label">Cinematography</span>
+      </div>
+      <div class="hero-cell">
+        <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="250" fill="#1a1c1e"/>
+          <circle cx="150" cy="125" r="90" fill="#222628" opacity="0.9"/>
+          <circle cx="150" cy="125" r="60" fill="#2a2e32" opacity="0.8"/>
+          <circle cx="150" cy="125" r="30" fill="#333840" opacity="0.7"/>
+          <circle cx="150" cy="125" r="8" fill="#c8a96e" opacity="0.6"/>
+          <line x1="150" y1="35" x2="150" y2="215" stroke="#c8a96e" stroke-width="0.5" opacity="0.2"/>
+          <line x1="60" y1="125" x2="240" y2="125" stroke="#c8a96e" stroke-width="0.5" opacity="0.2"/>
+        </svg>
+        <span class="cell-label">Commercial</span>
+      </div>
+      <div class="hero-cell">
+        <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="250" fill="#20181a"/>
+          <path d="M0,200 Q75,140 150,170 Q225,200 300,140 L300,250 L0,250 Z" fill="#2a2024" opacity="0.8"/>
+          <path d="M0,220 Q75,160 150,190 Q225,220 300,160 L300,250 L0,250 Z" fill="#1a1214" opacity="0.9"/>
+          <circle cx="80" cy="90" r="40" fill="#3a2830" opacity="0.6"/>
+          <circle cx="200" cy="70" r="55" fill="#3a2830" opacity="0.5"/>
+          <circle cx="200" cy="70" r="25" fill="#4a3840" opacity="0.7"/>
+        </svg>
+        <span class="cell-label">Wedding & events</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt" id="how">
+  <p class="section-eyebrow">Simple process</p>
+  <h2 class="section-title">How <em>FrameLab</em> works for you</h2>
+  <div class="how-grid">
+    <div class="how-step">
+      <span class="step-num">01</span>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+      </div>
+      <h3 class="step-title">Submit your application</h3>
+      <p class="step-desc">Fill out our quick form with your portfolio, specialty, and preferred rate. Takes under 5 minutes.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">02</span>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <h3 class="step-title">Get verified</h3>
+      <p class="step-desc">Our curation team reviews your portfolio within 48 hours and grants you a verified badge.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">03</span>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v8a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3h-8v4h8V3z"/></svg>
+      </div>
+      <h3 class="step-title">Receive bookings</h3>
+      <p class="step-desc">Clients find and book you directly through your profile. Accept or decline at your discretion.</p>
+    </div>
+    <div class="how-step">
+      <span class="step-num">04</span>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <h3 class="step-title">Get paid on time</h3>
+      <p class="step-desc">Automatic payouts within 3 business days of project delivery. No chasing invoices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TALENTS -->
+<section class="section" id="talents">
+  <div class="talents-header">
+    <div>
+      <p class="section-eyebrow">Featured creatives</p>
+      <h2 class="section-title">Browse <em>top talent</em></h2>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="photo">Photography</button>
+      <button class="filter-btn" data-filter="video">Videography</button>
+      <button class="filter-btn" data-filter="both">Both</button>
+    </div>
+  </div>
+  <div class="talent-grid" id="talentGrid">
+
+    <div class="talent-card" data-type="photo">
+      <div class="talent-img">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="220" fill="#ede9de"/>
+          <circle cx="200" cy="90" r="55" fill="#d5cfc0"/>
+          <circle cx="200" cy="72" r="24" fill="#c4bfb2"/>
+          <rect x="120" y="145" width="160" height="55" rx="4" fill="#d5cfc0"/>
+          <circle cx="320" cy="40" r="25" fill="#c8a96e" opacity="0.2"/>
+          <rect x="20" y="20" width="60" height="40" rx="3" fill="#c4bfb2" opacity="0.6"/>
+        </svg>
+        <span class="talent-badge verified">✓ Verified</span>
+      </div>
+      <div class="talent-body">
+        <div class="talent-meta">
+          <div>
+            <div class="talent-name">Sofia Andersen</div>
+            <div class="talent-type">Photographer · Copenhagen</div>
+          </div>
+          <div class="talent-rate">$180<span style="font-size:12px;color:var(--ink3)">/hr</span></div>
+        </div>
+        <div class="talent-tags">
+          <span class="tag">Portrait</span>
+          <span class="tag">Editorial</span>
+          <span class="tag">Fashion</span>
+        </div>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating">
+          <span class="stars">★★★★★</span>
+          <span>5.0 (84)</span>
+        </div>
+        <button class="btn-book" onclick="openBookingModal('Sofia Andersen')">Book</button>
+      </div>
+    </div>
+
+    <div class="talent-card" data-type="video">
+      <div class="talent-img">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="220" fill="#e0ddd5"/>
+          <rect x="60" y="50" width="200" height="130" rx="4" fill="#c8c4b8"/>
+          <circle cx="360" cy="110" r="30" fill="#c0bdb0"/>
+          <polygon points="155,90 155,150 215,120" fill="#a8a49a"/>
+          <rect x="20" y="170" width="360" height="30" rx="3" fill="#c8c4b8" opacity="0.5"/>
+        </svg>
+        <span class="talent-badge">Top Rated</span>
+      </div>
+      <div class="talent-body">
+        <div class="talent-meta">
+          <div>
+            <div class="talent-name">Marcus Osei</div>
+            <div class="talent-type">Videographer · Accra</div>
+          </div>
+          <div class="talent-rate">$220<span style="font-size:12px;color:var(--ink3)">/hr</span></div>
+        </div>
+        <div class="talent-tags">
+          <span class="tag">Cinematic</span>
+          <span class="tag">Commercial</span>
+          <span class="tag">Documentary</span>
+        </div>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.9 (62)</span>
+        </div>
+        <button class="btn-book" onclick="openBookingModal('Marcus Osei')">Book</button>
+      </div>
+    </div>
+
+    <div class="talent-card" data-type="both">
+      <div class="talent-img">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="220" fill="#dde0e4"/>
+          <rect x="30" y="30" width="160" height="160" rx="4" fill="#c8cbd0"/>
+          <rect x="210" y="50" width="160" height="120" rx="4" fill="#b8bcc4"/>
+          <circle cx="110" cy="115" r="35" fill="#a8acb4" opacity="0.7"/>
+          <circle cx="290" cy="110" r="25" fill="#a0a4ac" opacity="0.7"/>
+        </svg>
+        <span class="talent-badge verified">✓ Verified</span>
+      </div>
+      <div class="talent-body">
+        <div class="talent-meta">
+          <div>
+            <div class="talent-name">Lena Nakamura</div>
+            <div class="talent-type">Photo + Video · Tokyo</div>
+          </div>
+          <div class="talent-rate">$260<span style="font-size:12px;color:var(--ink3)">/hr</span></div>
+        </div>
+        <div class="talent-tags">
+          <span class="tag">Wedding</span>
+          <span class="tag">Events</span>
+          <span class="tag">Lifestyle</span>
+        </div>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.8 (117)</span>
+        </div>
+        <button class="btn-book" onclick="openBookingModal('Lena Nakamura')">Book</button>
+      </div>
+    </div>
+
+    <div class="talent-card" data-type="photo">
+      <div class="talent-img">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="220" fill="#e8e2d4"/>
+          <rect x="0" y="100" width="400" height="120" fill="#ddd6c5"/>
+          <circle cx="200" cy="100" r="70" fill="#ccc5b4" opacity="0.8"/>
+          <circle cx="200" cy="100" r="40" fill="#bdb5a4" opacity="0.8"/>
+          <circle cx="200" cy="100" r="16" fill="#a8a090" opacity="0.9"/>
+        </svg>
+        <span class="talent-badge">New</span>
+      </div>
+      <div class="talent-body">
+        <div class="talent-meta">
+          <div>
+            <div class="talent-name">Kwame Diallo</div>
+            <div class="talent-type">Photographer · Nairobi</div>
+          </div>
+          <div class="talent-rate">$120<span style="font-size:12px;color:var(--ink3)">/hr</span></div>
+        </div>
+        <div class="talent-tags">
+          <span class="tag">Street</span>
+          <span class="tag">Documentary</span>
+          <span class="tag">Culture</span>
+        </div>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating">
+          <span class="stars">★★★★★</span>
+          <span>5.0 (28)</span>
+        </div>
+        <button class="btn-book" onclick="openBookingModal('Kwame Diallo')">Book</button>
+      </div>
+    </div>
+
+    <div class="talent-card" data-type="video">
+      <div class="talent-img">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="220" fill="#d8dce0"/>
+          <rect x="0" y="0" width="400" height="110" fill="#c8ccd4"/>
+          <rect x="0" y="110" width="400" height="110" fill="#e0e4e8"/>
+          <rect x="160" y="60" width="80" height="100" rx="4" fill="#b8bcc8"/>
+          <circle cx="200" cy="110" r="20" fill="#a0a4b4" opacity="0.8"/>
+          <line x1="80" y1="110" x2="320" y2="110" stroke="#8890a0" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <span class="talent-badge verified">✓ Verified</span>
+      </div>
+      <div class="talent-body">
+        <div class="talent-meta">
+          <div>
+            <div class="talent-name">Priya Rajan</div>
+            <div class="talent-type">Videographer · Mumbai</div>
+          </div>
+          <div class="talent-rate">$195<span style="font-size:12px;color:var(--ink3)">/hr</span></div>
+        </div>
+        <div class="talent-tags">
+          <span class="tag">Brand film</span>
+          <span class="tag">Ads</span>
+          <span class="tag">Drone</span>
+        </div>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating">
+          <span class="stars">★★★★☆</span>
+          <span>4.7 (51)</span>
+        </div>
+        <button class="btn-book" onclick="openBookingModal('Priya Rajan')">Book</button>
+      </div>
+    </div>
+
+    <div class="talent-card" data-type="both">
+      <div class="talent-img">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="220" fill="#f0ece4"/>
+          <path d="M0,160 Q100,80 200,130 Q300,180 400,100 L400,220 L0,220 Z" fill="#e0d8cc"/>
+          <circle cx="120" cy="80" r="45" fill="#d8d0c4"/>
+          <circle cx="280" cy="70" r="55" fill="#d0c8bc"/>
+          <circle cx="280" cy="70" r="25" fill="#c0b8ac" opacity="0.8"/>
+        </svg>
+        <span class="talent-badge">Top Rated</span>
+      </div>
+      <div class="talent-body">
+        <div class="talent-meta">
+          <div>
+            <div class="talent-name">Carlos Reyes</div>
+            <div class="talent-type">Photo + Video · Mexico City</div>
+          </div>
+          <div class="talent-rate">$150<span style="font-size:12px;color:var(--ink3)">/hr</span></div>
+        </div>
+        <div class="talent-tags">
+          <span class="tag">Architecture</span>
+          <span class="tag">Product</span>
+          <span class="tag">Real estate</span>
+        </div>
+      </div>
+      <div class="talent-footer">
+        <div class="talent-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.9 (73)</span>
+        </div>
+        <button class="btn-book" onclick="openBookingModal('Carlos Reyes')">Book</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" style="display:none; position:fixed; inset:0; z-index:200; background:rgba(17,16,8,0.7); align-items:center; justify-content:center;">
+  <div style="background:var(--white); border-radius:var(--radius-lg); padding:40px; max-width:480px; width:90%; position:relative;">
+    <button onclick="closeBookingModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink3);">✕</button>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;margin-bottom:4px;" id="modalTitle">Book Sofia Andersen</div>
+    <div style="font-size:13px;color:var(--ink3);margin-bottom:28px;">Send a booking request — they'll confirm within 24 hours.</div>
+    <div class="form-group">
+      <label>Your name</label>
+      <input type="text" placeholder="Full name">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="you@email.com">
+    </div>
+    <div class="form-group">
+      <label>Project type</label>
+      <select>
+        <option>Wedding / Event</option>
+        <option>Commercial / Brand</option>
+        <option>Portrait / Headshots</option>
+        <option>Documentary / Editorial</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Duration (hours)</label>
+        <input type="number" min="1" max="12" value="4">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Brief project description…"></textarea>
+    </div>
+    <div style="display:flex;gap:4px;align-items:center;background:var(--sand);padding:12px 16px;border-radius:var(--radius);margin-bottom:20px;font-size:13px;color:var(--ink2);">
+      <span style="color:var(--gold);font-size:16px;">🔒</span>&nbsp; Payment is held in escrow until delivery
+    </div>
+    <button class="btn-next" onclick="submitBooking()">Send booking request</button>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="section section-alt" id="pricing">
+  <p class="section-eyebrow">For creatives</p>
+  <h2 class="section-title">Transparent <em>membership</em> plans</h2>
+  <p class="section-sub">Choose a plan that fits your career. Upgrade or downgrade anytime.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="price-row">
+        <span class="price-currency">$</span>
+        <span class="price-num">0</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <p class="plan-desc">For creatives just starting out on the platform. Limited visibility, no commission discounts.</p>
+      <ul class="feat-list">
+        <li class="feat-item">Basic profile listing</li>
+        <li class="feat-item">Up to 3 portfolio images</li>
+        <li class="feat-item">2 active bookings</li>
+        <li class="feat-item">15% platform commission</li>
+        <li class="feat-item">Standard support</li>
+      </ul>
+      <button class="plan-btn plan-btn-outline" onclick="selectPlan('Starter')">Get started free</button>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="price-row">
+        <span class="price-currency">$</span>
+        <span class="price-num">49</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <p class="plan-desc">For working professionals ready to grow their client base with full platform visibility.</p>
+      <ul class="feat-list">
+        <li class="feat-item">Priority search ranking</li>
+        <li class="feat-item">Unlimited portfolio images</li>
+        <li class="feat-item">Unlimited active bookings</li>
+        <li class="feat-item">8% platform commission</li>
+        <li class="feat-item">Verified badge display</li>
+        <li class="feat-item">Priority support</li>
+      </ul>
+      <button class="plan-btn plan-btn-gold" onclick="selectPlan('Pro')">Start Pro plan</button>
+    </div>
+
+    <div class="pricing-card">
+      <div class="plan-name">Studio</div>
+      <div class="price-row">
+        <span class="price-currency">$</span>
+        <span class="price-num">149</span>
+        <span class="price-period">/ month</span>
+      </div>
+      <p class="plan-desc">For studios or agencies managing multiple creatives with dedicated account management.</p>
+      <ul class="feat-list">
+        <li class="feat-item">Up to 5 team profiles</li>
+        <li class="feat-item">Featured placement slots</li>
+        <li class="feat-item">Unlimited bookings</li>
+        <li class="feat-item">5% platform commission</li>
+        <li class="feat-item">Dedicated account manager</li>
+        <li class="feat-item">Custom invoicing & reports</li>
+      </ul>
+      <button class="plan-btn plan-btn-dark" onclick="selectPlan('Studio')">Contact sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION FORM -->
+<section class="apply-section" id="apply">
+  <div class="apply-grid">
+    <div class="apply-left">
+      <p class="section-eyebrow" style="color:var(--gold);">Join our network</p>
+      <h2 class="section-title" style="color:var(--white);">Start earning with your <em>craft</em></h2>
+      <p class="section-sub">Join 2,400+ photographers and videographers earning consistently on FrameLab.</p>
+      <div class="apply-benefits">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="benefit-title">Set your own rates</div>
+            <div class="benefit-desc">You control what you charge. We never undercut your pricing.</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div>
+            <div class="benefit-title">Work on your terms</div>
+            <div class="benefit-desc">Accept or decline any booking request, no questions asked.</div>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <div class="benefit-title">Fast, reliable payouts</div>
+            <div class="benefit-desc">Get paid within 3 business days. No delays, no surprises.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div id="formContent">
+        <div class="form-title">Apply to join</div>
+        <p class="form-sub">3-step process · Takes about 5 minutes</p>
+        <div class="form-progress">
+          <div class="progress-seg done" id="seg1"></div>
+          <div class="progress-seg" id="seg2"></div>
+          <div class="progress-seg" id="seg3"></div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="form-step active" id="step1">
+          <p class="step-label">Step 1 of 3 — Personal info</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First name *</label>
+              <input type="text" id="f_first" placeholder="Your first name">
+            </div>
+            <div class="form-group">
+              <label>Last name *</label>
+              <input type="text" id="f_last" placeholder="Your last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email address *</label>
+            <input type="email" id="f_email" placeholder="you@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone number</label>
+            <input type="tel" id="f_phone" placeholder="+1 555 000 0000">
+          </div>
+          <div class="form-group">
+            <label>City / Country *</label>
+            <input type="text" id="f_location" placeholder="e.g. London, UK">
+          </div>
+          <div class="form-actions">
+            <button class="btn-next" onclick="nextStep(1)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" id="step2">
+          <p class="step-label">Step 2 of 3 — Your craft</p>
+          <div class="form-group">
+            <label>Creative type *</label>
+            <select id="f_type">
+              <option value="">Select your specialty</option>
+              <option>Photographer</option>
+              <option>Videographer</option>
+              <option>Both photographer & videographer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Specialties (select all that apply)</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item"><input type="checkbox" value="Wedding"> <span>Wedding</span></label>
+              <label class="checkbox-item"><input type="checkbox" value="Portrait"> <span>Portrait</span></label>
+              <label class="checkbox-item"><input type="checkbox" value="Commercial"> <span>Commercial</span></label>
+              <label class="checkbox-item"><input type="checkbox" value="Fashion"> <span>Fashion</span></label>
+              <label class="checkbox-item"><input type="checkbox" value="Documentary"> <span>Documentary</span></label>
+              <label class="checkbox-item"><input type="checkbox" value="Architecture"> <span>Architecture</span></label>
+              <label class="checkbox-item"><input type="checkbox" value="Sports"> <span>Sports</span></label>
+              <label class="checkbox-item"><input type="checkbox" value="Product"> <span>Product</span></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Years of experience *</label>
+              <select id="f_exp">
+                <option value="">Select</option>
+                <option>Less than 1 year</option>
+                <option>1–3 years</option>
+                <option>3–5 years</option>
+                <option>5–10 years</option>
+                <option>10+ years</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Hourly rate (USD) *</label>
+              <input type="number" id="f_rate" placeholder="e.g. 150" min="10">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Portfolio URL</label>
+            <input type="url" id="f_portfolio" placeholder="https://yourportfolio.com">
+          </div>
+          <div class="form-group">
+            <label>Brief bio *</label>
+            <textarea id="f_bio" placeholder="Tell us about your style, approach, and what makes your work unique…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn-prev" onclick="prevStep(2)">← Back</button>
+            <button class="btn-next" onclick="nextStep(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step" id="step3">
+          <p class="step-label">Step 3 of 3 — Choose your plan</p>
+          <div class="form-group">
+            <label>Membership plan *</label>
+            <div class="plan-select-grid">
+              <div class="plan-option" id="opt-Starter" onclick="choosePlan('Starter')">
+                <div class="plan-opt-name">Starter</div>
+                <div class="plan-opt-price">Free</div>
+              </div>
+              <div class="plan-option selected" id="opt-Pro" onclick="choosePlan('Pro')">
+                <div class="plan-opt-name">Pro ⭐</div>
+                <div class="plan-opt-price">$49/mo</div>
+              </div>
+              <div class="plan-option" id="opt-Studio" onclick="choosePlan('Studio')">
+                <div class="plan-opt-name">Studio</div>
+                <div class="plan-opt-price">$149/mo</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group" id="paymentFields">
+            <label>Card number</label>
+            <input type="text" id="f_card" placeholder="4242 4242 4242 4242" maxlength="19">
+          </div>
+          <div class="form-row" id="paymentFields2">
+            <div class="form-group">
+              <label>Expiry date</label>
+              <input type="text" id="f_expiry" placeholder="MM / YY" maxlength="7">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="f_cvv" placeholder="123" maxlength="4">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Cardholder name</label>
+            <input type="text" id="f_cardname" placeholder="Name on card">
+          </div>
+          <div style="display:flex;gap:4px;align-items:center;background:var(--sand);padding:12px 16px;border-radius:var(--radius);margin-bottom:8px;font-size:13px;color:var(--ink2);">
+            🔒 &nbsp;Your payment info is encrypted and never stored on our servers.
+          </div>
+          <div class="form-group" style="margin-top:12px;">
+            <label class="checkbox-item" style="border:none;padding:0;">
+              <input type="checkbox" id="f_agree">
+              <span style="font-size:13px;color:var(--ink2);">I agree to the <a href="#" style="color:var(--gold2);">Terms of Service</a> and <a href="#" style="color:var(--gold2);">Creator Agreement</a></span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn-prev" onclick="prevStep(3)">← Back</button>
+            <button class="btn-next" onclick="submitApplication()">Submit application</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-state" id="successState">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div class="success-title">Application received!</div>
+        <p class="success-sub">Thank you for applying to FrameLab. Our curation team will review your portfolio and get back to you within 48 hours with a decision.</p>
+        <div style="margin-top:24px;padding:16px;background:var(--sand);border-radius:var(--radius);font-size:13px;color:var(--ink2);text-align:left;">
+          <div style="font-weight:500;margin-bottom:6px;">What happens next:</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span>✓ Confirmation email sent to your inbox</span>
+            <span>⏱ Portfolio review within 48 hours</span>
+            <span>✓ Approval + profile goes live</span>
+            <span>💰 Start receiving booking requests</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <p class="section-eyebrow">From our community</p>
+  <h2 class="section-title">What our <em>creatives</em> say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">FrameLab completely changed how I run my business. I used to spend half my time chasing clients — now they come to me. Earned $18k my first quarter.</p>
+      <div class="quote-author">
+        <div class="author-avatar">SO</div>
+        <div>
+          <div class="author-name">Sofia Andersen</div>
+          <div class="author-role">Photographer · Copenhagen</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">The vetting process is rigorous, which means the clients trust me from day one. The escrow payment system is a game-changer for freelancers.</p>
+      <div class="quote-author">
+        <div class="author-avatar">MO</div>
+        <div>
+          <div class="author-name">Marcus Osei</div>
+          <div class="author-role">Videographer · Accra</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">I've tried every platform. FrameLab is the only one that feels built specifically for serious visual artists. The commission rate on Pro pays for itself after one booking.</p>
+      <div class="quote-author">
+        <div class="author-avatar">LN</div>
+        <div>
+          <div class="author-name">Lena Nakamura</div>
+          <div class="author-role">Photo + Video · Tokyo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Frame<span>Lab</span></div>
+      <p class="footer-desc">The premium marketplace for professional photographers and videographers worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">Browse talent</a></li>
+        <li><a href="#">How it works</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Enterprise</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Creatives</h4>
+      <ul>
+        <li><a href="#">Apply to join</a></li>
+        <li><a href="#">Creator resources</a></li>
+        <li><a href="#">Payout info</a></li>
+        <li><a href="#">Community</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 FrameLab. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of service</a>
+      <a href="#">Cookie settings</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let currentStep = 1;
+  let selectedPlan = 'Pro';
+
+  function scrollToApply() {
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.talent-card').forEach(card => {
+        if (filter === 'all' || card.dataset.type === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Multi-step form
+  function nextStep(from) {
+    if (from === 1) {
+      const first = document.getElementById('f_first').value.trim();
+      const email = document.getElementById('f_email').value.trim();
+      const location = document.getElementById('f_location').value.trim();
+      if (!first || !email || !location) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+    }
+    if (from === 2) {
+      const type = document.getElementById('f_type').value;
+      const exp = document.getElementById('f_exp').value;
+      const rate = document.getElementById('f_rate').value;
+      const bio = document.getElementById('f_bio').value.trim();
+      if (!type || !exp || !rate || !bio) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+    }
+    document.getElementById('step' + from).classList.remove('active');
+    currentStep = from + 1;
+    document.getElementById('step' + currentStep).classList.add('active');
+    for (let i = 1; i <= currentStep; i++) {
+      document.getElementById('seg' + i).classList.add('done');
+    }
+  }
+
+  function prevStep(from) {
+    document.getElementById('step' + from).classList.remove('active');
+    currentStep = from - 1;
+    document.getElementById('step' + currentStep).classList.add('active');
+    document.getElementById('seg' + from).classList.remove('done');
+  }
+
+  function choosePlan(plan) {
+    selectedPlan = plan;
+    document.querySelectorAll('.plan-option').forEach(o => o.classList.remove('selected'));
+    document.getElementById('opt-' + plan).classList.add('selected');
+    const showPayment = plan !== 'Starter';
+    ['paymentFields', 'paymentFields2'].forEach(id => {
+      document.getElementById(id).style.display = showPayment ? '' : 'none';
+    });
+  }
+
+  function selectPlan(plan) {
+    selectedPlan = plan;
+    scrollToApply();
+    setTimeout(() => choosePlan(plan), 400);
+  }
+
+  function submitApplication() {
+    const agreed = document.getElementById('f_agree').checked;
+    if (!agreed) {
+      alert('Please agree to the Terms of Service to continue.');
+      return;
+    }
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+  }
+
+  // Card number formatting
+  const cardInput = document.getElementById('f_card');
+  if (cardInput) {
+    cardInput.addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '').substring(0, 16);
+      this.value = val.replace(/(.{4})/g, '$1 ').trim();
+    });
+  }
+
+  const expiryInput = document.getElementById('f_expiry');
+  if (expiryInput) {
+    expiryInput.addEventListener('input', function() {
+      let val = this.value.replace(/\D/g, '').substring(0, 4);
+      if (val.length > 2) val = val.substring(0,2) + ' / ' + val.substring(2);
+      this.value = val;
+    });
+  }
+
+  // Booking modal
+  function openBookingModal(name) {
+    document.getElementById('modalTitle').textContent = 'Book ' + name;
+    const modal = document.getElementById('bookingModal');
+    modal.style.display = 'flex';
+  }
+
+  function closeBookingModal() {
+    document.getElementById('bookingModal').style.display = 'none';
+  }
+
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeBookingModal();
+  });
+
+  function submitBooking() {
+    closeBookingModal();
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#3b6d11;color:white;padding:14px 28px;border-radius:8px;font-size:14px;z-index:999;';
+    toast.textContent = '✓ Booking request sent! You'll hear back within 24 hours.';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+  }
+</script>
+</body>
+</html>
